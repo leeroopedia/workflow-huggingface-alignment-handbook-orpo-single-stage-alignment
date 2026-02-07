@@ -1,0 +1,46 @@
+# ORPO Single-Stage Alignment — Default Configuration
+#
+# A minimal configuration for running ORPO training on a small model.
+# Suitable for testing the pipeline on a single GPU.
+#
+# Usage:
+#   python scripts/train.py --config config/default.yaml
+#   # Or with accelerate for multi-GPU:
+#   accelerate launch --config_file config/accelerate/single_gpu.yaml scripts/train.py --config config/default.yaml
+
+# Model arguments
+model_name_or_path: Qwen/Qwen2-0.5B-Instruct
+model_revision: main
+torch_dtype: bfloat16
+
+# Dataset arguments
+dataset_name: trl-lib/ultrafeedback_binarized
+dataset_train_split: train
+dataset_test_split: test
+dataset_num_proc: 4
+
+# ORPO training arguments
+bf16: true
+beta: 0.05
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+learning_rate: 5.0e-7
+log_level: info
+logging_steps: 25
+lr_scheduler_type: inverse_sqrt
+max_length: 2048
+max_prompt_length: 1792
+num_train_epochs: 1
+optim: adamw_torch
+output_dir: outputs/qwen2-0.5b-orpo
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+eval_strategy: steps
+eval_steps: 50
+push_to_hub: false
+report_to:
+- tensorboard
+save_strategy: steps
+save_steps: 500
+seed: 42
+warmup_steps: 100

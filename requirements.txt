@@ -1,0 +1,8 @@
+torch>=2.6.0
+transformers>=4.53.3
+trl>=0.19.1
+accelerate>=1.9.0
+datasets>=3.0.0
+peft>=0.16.0
+bitsandbytes>=0.46.1
+pyyaml>=6.0
